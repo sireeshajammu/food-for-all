@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  role      Role     @default(DONOR)
+  createdAt DateTime @default(now())
+  donations Donation[]
+  claims    Claim[]
+}
+
+enum Role {
+  DONOR
+  ORGANIZATION
+  ADMIN
+}
+
+model Organization {
+  id        String   @id @default(cuid())
+  name      String
+  address   String
+  latitude  Float
+  longitude Float
+  verified  Boolean  @default(false)
+  claims    Claim[]
+}
+
+model Donation {
+  id          String       @id @default(cuid())
+  title       String
+  description String?
+  quantity    Int
+  unit        String
+  expiresAt   DateTime
+  pickupStart DateTime
+  pickupEnd   DateTime
+  address     String
+  latitude    Float
+  longitude   Float
+  status      DonationStatus @default(AVAILABLE)
+  donor       User         @relation(fields: [donorId], references: [id])
+  donorId     String
+  claim       Claim?
+  createdAt   DateTime     @default(now())
+}
+
+enum DonationStatus {
+  AVAILABLE
+  CLAIMED
+  PICKED_UP
+  EXPIRED
+}
+
+model Claim {
+  id           String       @id @default(cuid())
+  donation     Donation     @relation(fields: [donationId], references: [id])
+  donationId   String       @unique
+  org          Organization @relation(fields: [orgId], references: [id])
+  orgId        String
+  claimedBy    User         @relation(fields: [userId], references: [id])
+  userId       String
+  scheduledAt  DateTime
+  status       ClaimStatus  @default(PENDING)
+  createdAt    DateTime     @default(now())
+}
+
+enum ClaimStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
