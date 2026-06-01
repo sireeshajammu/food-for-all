@@ -43,3 +43,8 @@ GOOGLE_MAPS_API_KEY=
 - `Donation` — food listings with quantity, expiry, location
 - `Claim` — links orgs to donations with pickup status
 - `Organization` — verified shelter/food bank profiles
+
+
+## Impact
+
+Connects donors with 20+ registered food banks in the Tampa Bay area.
