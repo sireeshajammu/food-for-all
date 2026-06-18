@@ -48,3 +48,8 @@ GOOGLE_MAPS_API_KEY=
 ## Impact
 
 Connects donors with 20+ registered food banks in the Tampa Bay area.
+
+
+## Screenshots
+
+Dashboard, donation listing, and map views available in `/public`.
